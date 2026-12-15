@@ -1,0 +1,2381 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #BE1E2D;
+    overflow-x: hidden;
+    color: white;
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* ========================================
+   NAVBAR
+======================================== */
+
+.navbar {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: clamp(45px, 6vw, 75px);
+    background-color: #FBB040;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+
+    transform: translateY(-100%);
+    transition: transform 0.7s ease;
+}
+
+.navbar.is-visible {
+    transform: translateY(0);
+}
+
+.navbar a {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+
+    text-decoration: none;
+    color: black;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+    padding: 2px;
+
+    transition: color 0.3s;
+}
+
+.navbar a:hover {
+    color: white;
+}
+
+/* ========================================
+   IDIOMAS
+======================================== */
+
+.language-switch {
+    position: fixed;
+    top: 25px;
+    right: 15px;
+    z-index: 200;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 14px;
+    transition: transform 0.7s ease;
+}
+
+.language-switch button {
+    background: none;
+    border: none;
+    cursor: pointer;
+
+    font-size: 14px;
+    color: black;
+    transition: color 0.3s;
+}
+
+.language-switch button:hover,
+.language-switch button.active {
+    color: #FBB040;
+    font-weight: bold;
+}
+
+.language-switch.is-visible {
+    transform: translateY(60px);
+}
+
+/* ========================================
+   HERO
+======================================== */
+
+.hero {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 15px 0;
+    background-color: #BE1E2D;
+}
+
+.record {
+    width: 260px;
+    height: 260px;
+
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    position: relative;
+
+    background:
+        repeating-radial-gradient(
+            circle,
+            #111111 0px,
+            #222222 2px,
+            #080808 4px,
+            #181818 6px
+        );
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+
+    transition: width 0.7s ease, height 0.7s ease;
+}
+
+.record.is-small {
+    width: 210px;
+    height: 210px;
+}
+
+.record:hover {
+    box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+}
+
+.record-label {
+    width: 95px;
+    height: 95px;
+
+    background-color: #A7A9AC;
+    border-radius: 50%;
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+.record-label img {
+    width: 180%;
+    height: 180%;
+
+    object-fit: contain;
+    object-position: center;
+
+    display: block;
+    border-radius: 50%;
+
+    transform: translate(-7px, 15px);
+}
+
+.record.is-spinning {
+    animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ========================================
+   CONTEÚDO DO PORTEFÓLIO
+======================================== */
+
+.conteudo-site {
+    display: grid;
+    grid-template-rows: 0fr;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        grid-template-rows 0.8s ease,
+        opacity 0.8s ease,
+        visibility 0s linear 0.8s;
+}
+
+.conteudo-site.is-visible {
+    grid-template-rows: 1fr;
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transition:
+        grid-template-rows 0.8s ease,
+        opacity 0.8s ease,
+        visibility 0s;
+}
+
+.conteudo-site > .conteudo-interior {
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* ========================================
+   SECÇÃO DE PROJETOS
+======================================== */
+
+.projetos {
+    width: 100%;
+    padding: 50px 15px;
+    background-color: #BE1E2D;
+    text-align: left;
+}
+
+.projetos h2 {
+    font-size: 27px;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 30px;
+}
+
+/* GALERIA */
+
+.galeria {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.janela-projetos {
+    width: calc(100vw - 90px);
+    overflow: hidden;
+}
+
+.imagens-projetos {
+    display: flex;
+    gap: 20px;
+
+    width: 100%;
+    overflow-x: auto;
+
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.imagens-projetos::-webkit-scrollbar {
+    display: none;
+}
+
+.imagens-projetos img {
+    flex: 0 0 calc((100% - 20px) / 2);
+    width: calc((100% - 20px) / 2);
+
+    height: 160px;
+    object-fit: cover;
+
+    cursor: pointer;
+    margin: 0;
+}
+
+/* SETAS */
+
+.seta {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+
+    transition: color 0.3s;
+}
+
+.seta:hover {
+    color: #FBB040;
+}
+
+/* ========================================
+   SECÇÃO SOBRE MIM
+======================================== */
+
+.sobre-mim {
+    width: 100%;
+    padding: 50px 20px;
+    color: white;
+}
+
+.sobre-mim h2 {
+    font-size: 30px;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.sobre-mim-conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.sobre-mim-fotografia {
+    width: 100%;
+}
+
+.sobre-mim-fotografia img {
+    width: 100%;
+    max-height: 420px;
+
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+.sobre-mim-texto {
+    flex: 1;
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.sobre-mim-texto p {
+    margin-bottom: 10px;
+}
+
+/* ========================================
+   LIGHTBOX
+======================================== */
+
+.lightbox {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    background: rgba(0, 0, 0, 0.92);
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.5s ease,
+        visibility 0s linear 0.5s;
+}
+
+.lightbox.ativo {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transition: opacity 0.5s ease;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 85vh;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+
+    transform: scale(0.95);
+    transition: transform 0.5s ease;
+}
+
+.lightbox.ativo img {
+    transform: scale(1);
+}
+
+.fechar {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+
+    background: none;
+    border: none;
+
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+/* ========================================
+   TABLETS
+======================================== */
+
+@media (min-width: 768px) {
+
+    .navbar {
+        height: 65px;
+        min-height: 65px;
+        max-height: 65px;
+    }
+
+    .navbar a {
+        font-size: 18px;
+    }
+
+    .language-switch {
+        right: 25px;
+        font-size: 16px;
+    }
+
+    .language-switch button {
+        font-size: 16px;
+    }
+
+    .language-switch.is-visible {
+        transform: translateY(70px);
+    }
+
+    .record {
+        width: 420px;
+        height: 420px;
+    }
+
+    .record.is-small {
+        width: 350px;
+        height: 350px;
+    }
+
+    .record-label {
+        width: 125px;
+        height: 125px;
+    }
+
+    .projetos {
+        padding: 60px 30px;
+    }
+
+    .projetos h2 {
+        font-size: 32px;
+        margin-bottom: 40px;
+    }
+
+    .janela-projetos {
+        width: min(850px, calc(100vw - 140px));
+    }
+
+    .imagens-projetos img {
+        flex: 0 0 calc((100% - 20px) / 2);
+        width: calc((100% - 20px) / 2);
+        height: 220px;
+    }
+
+    .seta {
+        font-size: 32px;
+    }
+
+    .sobre-mim {
+        padding: 60px 30px;
+    }
+
+    .sobre-mim h2 {
+        font-size: 32px;
+    }
+
+    .sobre-mim-conteudo {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 30px;
+    }
+
+    .sobre-mim-fotografia {
+        flex: 0 0 35%;
+        width: 35%;
+    }
+
+    .sobre-mim-fotografia img {
+        max-height: 450px;
+    }
+
+    .sobre-mim-texto {
+        font-size: 15px;
+    }
+}
+
+/* ========================================
+   COMPUTADORES
+======================================== */
+
+@media (min-width: 992px) {
+
+    .navbar {
+        height: 80px;
+        min-height: 80px;
+        max-height: 80px;
+    }
+
+    .navbar a {
+        font-size: 22px;
+    }
+
+    .language-switch {
+        right: 35px;
+    }
+
+    .language-switch.is-visible {
+        transform: translateY(85px);
+    }
+
+    .record {
+        width: 600px;
+        height: 600px;
+    }
+
+    .record.is-small {
+        width: 500px;
+        height: 500px;
+    }
+
+    .record-label {
+        width: 150px;
+        height: 150px;
+    }
+
+    .projetos {
+        padding: 70px 40px;
+    }
+
+    .projetos h2 {
+        font-size: 36px;
+        margin-bottom: 50px;
+    }
+
+    .janela-projetos {
+        width: min(900px, calc(100vw - 140px));
+    }
+
+    .imagens-projetos img {
+        flex: 0 0 calc((100% - 40px) / 3);
+        width: calc((100% - 40px) / 3);
+        height: 250px;
+    }
+
+    .seta {
+        font-size: 35px;
+    }
+
+    .sobre-mim {
+        padding: 70px 40px;
+    }
+
+    .sobre-mim h2 {
+        font-size: 36px;
+        margin-bottom: 40px;
+    }
+
+    .sobre-mim-conteudo {
+        gap: 40px;
+    }
+
+    .sobre-mim-fotografia {
+        flex: 0 0 35%;
+    }
+
+    .sobre-mim-fotografia img {
+        max-height: 600px;
+    }
+
+    .sobre-mim-texto {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+}
+
+/* ========================================
+   TELEMÓVEIS
+======================================== */
+
+@media (max-width: 767px) {
+
+    .navbar {
+        height: 65px;
+        min-height: 65px;
+        max-height: 65px;
+    }
+
+    .navbar a {
+        font-size: 15px;
+        padding: 1px;
+    }
+
+    .hero {
+        min-height: 100vh;
+        min-height: 100svh;
+        height: auto;
+        padding: 30px 15px 0;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .record {
+        transform: translateY(0);
+    }
+
+    .record.is-small {
+        width: 240px;
+        height: 240px;
+    }
+
+    .projetos {
+        padding-top: 30px;
+    }
+
+    .sobre-mim-fotografia img {
+        width: 60%;
+        max-height: 280px;
+        margin: 0 auto;
+        display: block;
+    }
+
+    .sobre-mim-texto {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+}
+
+/* ========================================
+   FOOTER — IGUAL EM TODAS AS PÁGINAS
+======================================== */
+
+.footer {
+    width: 100%;
+    min-height: 100px;
+    background-color: black;
+
+    display: none;
+    align-items: center;
+
+    padding: 10px 20px;
+    gap: 15px;
+    color: white;
+
+    margin-top: 0;
+    margin-bottom: 0;
+    flex-shrink: 0;
+}
+
+/* PÁGINA INICIAL: aparece depois de clicar no disco */
+
+.footer.is-visible {
+    display: flex;
+}
+
+/* RESTANTES PÁGINAS: sempre visível */
+
+.pagina-projetos .footer,
+.pagina-skills .footer,
+.pagina-sobremim .footer {
+    display: flex;
+}
+
+/* LOGÓTIPO */
+
+.footer-logo {
+    width: 60px;
+    height: 60px;
+
+    flex-shrink: 0;
+    overflow: visible;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer-logo img {
+    width: 250%;
+    height: 250%;
+    max-width: none;
+    object-fit: contain;
+}
+
+/* CONTEÚDO */
+
+.footer-conteudo {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.footer-conteudo h2 {
+    font-size: 19px;
+    font-weight: normal;
+    color: white;
+    margin: 0;
+}
+
+/* CONTACTOS */
+
+.footer-contactos {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-contactos a {
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 0 5px;
+    border-bottom: none;
+    transition: color 0.3s;
+}
+
+.footer-contactos a:hover {
+    color: #FBB040;
+}
+
+/* FOOTER EM TELEMÓVEIS */
+
+@media (max-width: 600px) {
+
+    .footer {
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .footer-logo {
+        width: 50px;
+        height: 50px;
+    }
+
+    .footer-conteudo {
+        gap: 8px;
+    }
+
+    .footer-conteudo h2 {
+        font-size: 16px;
+    }
+
+    .footer-contactos {
+        gap: 5px;
+    }
+
+    .footer-contactos a {
+        font-size: 11px;
+        padding: 0 4px 2px;
+    }
+}
+
+/* =================================
+   PÁGINA DE PROJETOS
+================================= */
+
+.pagina-projetos {
+    animation: none;
+}
+
+/* NAVBAR SEMPRE VISÍVEL NA PÁGINA DE PROJETOS */
+
+.pagina-projetos .navbar,
+.pagina-projetos .navbar.is-visible {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    animation: none !important;
+}
+
+/* DISCO LATERAL */
+
+.pagina-projetos .disco-lateral {
+    position: absolute;
+    top: 52%;
+    left: 0;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    cursor: default;
+    pointer-events: none;
+
+    animation:
+        entradaDisco 1.5s cubic-bezier(0.22, 1, 0.36, 1) both,
+        rodarDisco 4s linear 1.5s infinite;
+}
+
+/* TELEMÓVEIS */
+
+@media (max-width: 767px) {
+    .pagina-projetos .disco-lateral {
+        top: 52%;
+    }
+}
+
+/* TABLETS */
+
+@media (min-width: 768px) and (max-width: 991px) {
+    .pagina-projetos .disco-lateral {
+        top: 28%;
+    }
+}
+
+/* DESLOCAÇÃO DO DISCO */
+
+@keyframes entradaDisco {
+    from {
+        transform: translate(50vw, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* ROTAÇÃO INFINITA */
+
+@keyframes rodarDisco {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* ENTRADA SUAVE DA PÁGINA */
+
+@keyframes entradaPagina {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* TAMANHO DO DISCO */
+
+.pagina-projetos .disco-lateral {
+    width: 250px;
+    height: 250px;
+}
+
+@media (min-width: 768px) {
+    .pagina-projetos .disco-lateral {
+        width: 350px;
+        height: 350px;
+    }
+}
+
+@media (min-width: 992px) {
+    .pagina-projetos .disco-lateral {
+        width: 500px;
+        height: 500px;
+    }
+}
+
+/* =================================
+   MELHORES PROJETOS - CARROSSEL
+================================= */
+
+.pagina-projetos .conteudo-projetos {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 110px 5% 40px;
+}
+
+.pagina-projetos .melhores-projetos {
+    width: 65%;
+    max-width: 1000px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    margin-right: 10%;
+}
+
+.pagina-projetos .melhores-projetos h1 {
+    font-size: 32px;
+    color: white;
+    margin-bottom: 25px;
+}
+
+.pagina-projetos .carrossel-videos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.pagina-projetos .janela-videos {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.pagina-projetos .lista-videos {
+    display: flex;
+    transition: transform 0.5s ease;
+}
+
+.pagina-projetos .video-projeto {
+    flex: 0 0 100%;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background-color: black;
+    display: none;
+}
+
+.pagina-projetos .video-projeto.ativo {
+    display: block;
+}
+
+.pagina-projetos .seta-video {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.pagina-projetos .seta-video:hover {
+    color: #FBB040;
+}
+
+.pagina-projetos .contador-videos {
+    margin-top: 15px;
+    font-size: 16px;
+    color: white;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+    .pagina-projetos .melhores-projetos {
+        width: 60%;
+    }
+}
+
+@media (max-width: 767px) {
+    .pagina-projetos .conteudo-projetos {
+        justify-content: center;
+        padding: 550px 20px 40px;
+    }
+
+    .pagina-projetos .melhores-projetos {
+        width: 85%;
+        max-width: none;
+    }
+
+    .pagina-projetos .melhores-projetos h1 {
+        font-size: 25px;
+    }
+
+    .pagina-projetos .seta-video {
+        font-size: 25px;
+    }
+}
+
+/* =================================
+   GALERIA DE TODOS OS PROJETOS
+================================= */
+
+.pagina-projetos .galeria-projetos {
+    width: 100%;
+    padding: 50px 5%;
+    text-align: center;
+}
+
+.pagina-projetos .galeria-projetos h2 {
+    font-size: 30px;
+    margin-bottom: 30px;
+    color: white;
+}
+
+.pagina-projetos .grelha-projetos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.pagina-projetos .grelha-projetos img,
+.pagina-projetos .grelha-projetos video {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+    background-color: black;
+}
+
+/* TABLETS E TELEMÓVEIS */
+
+@media (max-width: 991px) {
+    .pagina-projetos .grelha-projetos {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+}
+
+/* =================================
+   ORGANIZAÇÃO DO CONTEÚDO
+================================= */
+
+.pagina-projetos .conteudo-projetos {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+}
+
+.pagina-projetos .melhores-projetos {
+    align-self: flex-end;
+    margin-right: 10%;
+}
+
+.pagina-projetos .galeria-projetos {
+    width: 100%;
+    align-self: stretch;
+}
+
+/* TELEMÓVEIS - MELHORES PROJETOS AO LADO DO DISCO */
+
+@media (max-width: 767px) {
+
+    .pagina-projetos .conteudo-projetos {
+        padding: 52svh 10px 40px;
+    }
+
+    .pagina-projetos .melhores-projetos {
+        width: calc(100% - 110px);
+        max-width: none;
+        align-self: flex-end;
+        margin-right: 0;
+        transform: translateY(-50%);
+    }
+
+    .pagina-projetos .melhores-projetos h1 {
+        font-size: clamp(16px, 5vw, 22px);
+        margin-bottom: 12px;
+    }
+
+    .pagina-projetos .seta-video {
+        font-size: 20px;
+    }
+}
+
+/* =================================
+   PAGINAÇÃO DOS PROJETOS
+================================= */
+
+.pagina-projetos .paginacao-projetos {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    margin: 30px 5%;
+}
+
+.pagina-projetos .paginacao-projetos button {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #FBB040;
+    border-radius: 50%;
+    background-color: transparent;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.pagina-projetos .paginacao-projetos button:hover {
+    background-color: #FBB040;
+    color: #000000;
+}
+
+.pagina-projetos .paginacao-projetos button.ativo {
+    background-color: #FBB040;
+    color: #000000;
+    border-color: #FBB040;
+}
+
+.pagina-projetos .paginacao-projetos button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+/* =========================
+   PÁGINA SKILLS
+========================= */
+
+/* DISCO LATERAL */
+
+.pagina-skills .disco-lateral {
+    position: absolute;
+    top: 52%;
+    left: 0;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    cursor: default;
+    pointer-events: none;
+
+    width: 500px;
+    height: 500px;
+
+    animation:
+        entrada-disco-skills 1.5s cubic-bezier(0.22, 1, 0.36, 1) both,
+        rodar-disco-skills 4s linear 1.5s infinite;
+}
+
+/* MOVIMENTO DO CENTRO PARA A ESQUERDA */
+
+@keyframes entrada-disco-skills {
+    from {
+        left: 50%;
+    }
+
+    to {
+        left: 0;
+    }
+}
+
+/* ROTAÇÃO DO DISCO */
+
+@keyframes rodar-disco-skills {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* CONTEÚDO */
+
+.pagina-skills .conteudo-skills {
+    position: relative;
+    z-index: 2;
+    width: 65%;
+    margin-left: auto;
+    margin-right: 5%;
+    padding: 150px 0 70px;
+    color: white;
+}
+
+.pagina-skills .introducao-skills h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    margin-bottom: 25px;
+}
+
+.pagina-skills .introducao-skills p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.pagina-skills .categoria-skills {
+    margin-top: 55px;
+}
+
+.pagina-skills .categoria-skills h2 {
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+.pagina-skills .logos-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 35px;
+    align-items: center;
+}
+
+.pagina-skills .logo-skill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 110px;
+    text-align: center;
+}
+
+.pagina-skills .logo-skill img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+.pagina-skills .logo-skill p {
+    font-size: 14px;
+    margin: 0;
+}
+
+/* TABLETS */
+
+@media (min-width: 768px) and (max-width: 991px) {
+
+    .pagina-skills .disco-lateral {
+        top: 28%;
+        width: 350px;
+        height: 350px;
+    }
+
+    .pagina-skills .conteudo-skills {
+        width: 60%;
+        margin-right: 5%;
+        padding-top: 130px;
+    }
+}
+
+/* TELEMÓVEIS */
+
+@media (max-width: 767px) {
+
+    .pagina-skills .disco-lateral {
+        top: 52%;
+        width: 250px;
+        height: 250px;
+    }
+
+    .pagina-skills .conteudo-skills {
+        width: auto;
+        max-width: 270px;
+        margin-left: 140px;
+        margin-right: 30px;
+        padding-top: 300px;
+    }
+
+    .pagina-skills .introducao-skills h1 {
+        font-size: 34px;
+    }
+
+    .pagina-skills .introducao-skills p {
+        font-size: 14px;
+    }
+
+    .pagina-skills .categoria-skills h2 {
+        font-size: 20px;
+    }
+
+    .pagina-skills .logos-skills {
+        gap: 25px 15px;
+    }
+
+    .pagina-skills .logo-skill {
+        width: 85px;
+    }
+
+    .pagina-skills .logo-skill img {
+        width: 55px;
+        height: 55px;
+    }
+}
+
+/* CARROSSEL DE VISUALIZAÇÃO - SKILLS */
+
+.pagina-skills .visualizacao-skills {
+    width: 100%;
+    max-width: 700px;
+    margin-top: -250px;
+    margin-left: auto;
+    margin-right: -80px;
+    text-align: center;
+    position: relative;
+    z-index: 3;
+    transform: translateY(-500px);
+}
+
+.pagina-skills .visualizacao-skills h2 {
+    margin-bottom: 25px;
+}
+
+.pagina-skills .janela-visualizacao-skills {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.pagina-skills .janela-visualizacao-skills img {
+    width: 100%;
+    max-width: 500px;
+    height: 300px;
+    object-fit: contain;
+}
+
+.pagina-skills .janela-visualizacao-skills button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+    margin-left: -10px;
+    margin-right: -10px;
+    position: relative;
+    z-index: 20;
+    pointer-events: auto;
+}
+
+.pagina-skills #contador-visualizacao-skills {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+@media (max-width: 767px) {
+    .pagina-skills .janela-visualizacao-skills img {
+        height: 200px;
+    }
+}
+
+.pagina-skills .janela-visualizacao-skills video {
+    width: 100%;
+    max-width: 500px;
+    height: 300px;
+    object-fit: contain;
+}
+
+/* SKILLS - TABLET E TELEMÓVEL */
+
+@media (max-width: 991px) {
+
+    .pagina-skills .skills-layout {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .pagina-skills .texto-skills {
+        width: 100%;
+    }
+
+    .pagina-skills .visualizacao-skills {
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        margin-top: 40px;
+        transform: none;
+    }
+
+    .pagina-skills .janela-visualizacao-skills {
+        justify-content: center;
+    }
+}
+
+/* =================================
+   SOFT SKILLS
+================================= */
+
+.pagina-skills .soft-skills {
+    width: 100%;
+    margin-right: auto;
+    margin-top: 60px;
+    margin-bottom: 80px;
+    color: white;
+}
+
+.pagina-skills .soft-skills h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.pagina-skills .soft-skills-conteudo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 60px;
+}
+
+.pagina-skills .lista-soft-skills {
+    flex: 0 0 30%;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.pagina-skills .lista-soft-skills li {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.pagina-skills .texto-soft-skills {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.pagina-skills .texto-soft-skills p {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* TABLET E TELEMÓVEL */
+
+@media (max-width: 991px) {
+
+    .pagina-skills .soft-skills-conteudo {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .pagina-skills .lista-soft-skills {
+        width: 100%;
+    }
+
+    .pagina-skills .texto-soft-skills {
+        width: 100%;
+    }
+}
+
+/* =================================
+   COMPETÊNCIAS EM LÍNGUAS
+================================= */
+
+.pagina-skills .competencias-linguas {
+    width: 65%;
+    margin-right: auto;
+    margin-top: 60px;
+    margin-bottom: 80px;
+    color: white;
+}
+
+.pagina-skills .competencias-linguas h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.pagina-skills .lingua {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.pagina-skills .nome-lingua {
+    width: 100px;
+    font-size: 18px;
+}
+
+.pagina-skills .barra-lingua {
+    width: 250px;
+    height: 12px;
+    background-color: #555;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.pagina-skills .nivel-lingua {
+    height: 100%;
+    background-color: white;
+    border-radius: 20px;
+}
+
+.pagina-skills .nivel-avancado {
+    width: 90%;
+}
+
+.pagina-skills .nivel-medio {
+    width: 75%;
+}
+
+.pagina-skills .classificacao-lingua {
+    font-size: 16px;
+}
+
+/* TABLET E TELEMÓVEL */
+
+@media (max-width: 991px) {
+
+    .pagina-skills .competencias-linguas {
+        width: 90%;
+        margin-left: 5%;
+    }
+
+    .pagina-skills .lingua {
+        gap: 10px;
+    }
+
+    .pagina-skills .barra-lingua {
+        flex: 1;
+        max-width: 250px;
+    }
+}
+
+/* EVITAR DESLIZAMENTO HORIZONTAL NA PÁGINA SKILLS */
+
+@media (max-width: 991px) {
+
+    .pagina-skills {
+        overflow-x: hidden;
+    }
+
+    .pagina-skills .conteudo-skills,
+    .pagina-skills .skills-layout,
+    .pagina-skills .texto-skills,
+    .pagina-skills .visualizacao-skills,
+    .pagina-skills .soft-skills,
+    .pagina-skills .competencias-linguas {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .pagina-skills .visualizacao-skills {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .pagina-skills .janela-visualizacao-skills {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .pagina-skills .soft-skills-conteudo {
+        max-width: 100%;
+    }
+
+    .pagina-skills .lingua {
+        max-width: 100%;
+    }
+}
+
+/* =========================================
+   PÁGINA SOBRE MIM
+========================================= */
+
+/* NAVBAR SEMPRE VISÍVEL */
+
+.pagina-sobremim .navbar,
+.pagina-sobremim .navbar.is-visible {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    animation: none !important;
+}
+
+/* =========================================
+   DISCO DE VINIL
+========================================= */
+
+.pagina-sobremim .disco-lateral {
+    position: absolute;
+    top: 52%;
+    left: 0;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    cursor: default;
+    pointer-events: none;
+
+    animation:
+        entradaDisco 1.5s cubic-bezier(0.22, 1, 0.36, 1) both,
+        rodarDisco 4s linear 1.5s infinite;
+}
+
+/* Telemóvel */
+
+.pagina-sobremim .disco-lateral {
+    width: 250px;
+    height: 250px;
+}
+
+/* Tablet */
+
+@media (min-width: 768px) {
+    .pagina-sobremim .disco-lateral {
+        width: 350px;
+        height: 350px;
+    }
+}
+
+/* Computador */
+
+@media (min-width: 992px) {
+    .pagina-sobremim .disco-lateral {
+        width: 500px;
+        height: 500px;
+    }
+}
+
+/* Posição do disco no tablet */
+
+@media (min-width: 768px) and (max-width: 991px) {
+    .pagina-sobremim .disco-lateral {
+        top: 28%;
+    }
+}
+
+/* Posição do disco no telemóvel */
+
+@media (max-width: 767px) {
+    .pagina-sobremim .disco-lateral {
+        top: 52%;
+    }
+}
+
+
+/* =========================================
+   CONTEÚDO PRINCIPAL
+========================================= */
+
+.pagina-sobremim .conteudo-sobremim {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    flex: 1;
+    padding: 120px 25px 50px;
+}
+
+.pagina-sobremim .sobre-mim-pagina {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* TÍTULO */
+
+.pagina-sobremim .sobre-mim-pagina h1 {
+    text-align: left;
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+/* =========================================
+   FOTOGRAFIA E TEXTO
+========================================= */
+
+.pagina-sobremim .sobre-mim-pagina-conteudo {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+/* FOTOGRAFIA */
+
+.pagina-sobremim .sobre-mim-pagina-fotografia {
+    width: 35%;
+    flex-shrink: 0;
+}
+
+.pagina-sobremim .sobre-mim-pagina-fotografia img {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* TEXTO */
+
+.pagina-sobremim .sobre-mim-pagina-texto {
+    width: 100%;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.pagina-sobremim .sobre-mim-pagina-texto p {
+    margin-bottom: 16px;
+}
+
+
+/* ============================= */
+/* SECÇÃO FORMAÇÃO */
+/* ============================= */
+
+.pagina-sobremim .formacao-pagina {
+    width: 100%;
+    margin-top: 80px;
+}
+
+.pagina-sobremim .formacao-pagina h2 {
+    text-align: left;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.pagina-sobremim .formacao-conteudo {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+/* CARROSSEL */
+
+.pagina-sobremim .formacao-carrossel {
+    position: relative;
+    width: 45%;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.pagina-sobremim .formacao-slide {
+    display: none;
+}
+
+.pagina-sobremim .formacao-slide.ativo {
+    display: block;
+}
+
+.pagina-sobremim .formacao-slide img {
+    display: block;
+    width: 100%;
+    height: 350px;
+    object-fit: contain;
+    background: transparent;
+}
+
+/* SETAS */
+
+.pagina-sobremim .formacao-seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: none;
+    padding: 12px;
+    cursor: pointer;
+    font-size: 18px;
+    border-radius: 4px;
+}
+
+.pagina-sobremim .formacao-anterior {
+    left: 10px;
+}
+
+.pagina-sobremim .formacao-seguinte {
+    right: 10px;
+}
+
+/* TEXTO */
+
+.pagina-sobremim .formacao-texto {
+    width: 55%;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.pagina-sobremim .formacao-texto p {
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+/* TABLET */
+
+@media (min-width: 768px) and (max-width: 991px) {
+
+    .pagina-sobremim .formacao-pagina {
+        margin-top: 60px;
+    }
+
+    .pagina-sobremim .formacao-conteudo {
+        gap: 25px;
+    }
+
+    .pagina-sobremim .formacao-carrossel {
+        width: 45%;
+    }
+
+    .pagina-sobremim .formacao-texto {
+        width: 55%;
+        font-size: 14px;
+    }
+
+    .pagina-sobremim .formacao-slide img {
+        height: 280px;
+    }
+}
+
+/* TELEMÓVEL */
+
+@media (max-width: 767px) {
+
+    .pagina-sobremim .formacao-pagina {
+        margin-top: 50px;
+    }
+
+    .pagina-sobremim .formacao-pagina h2 {
+        font-size: 25px;
+        margin-bottom: 20px;
+    }
+
+    .pagina-sobremim .formacao-conteudo {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+    }
+
+    .pagina-sobremim .formacao-carrossel {
+        width: 75%;
+    }
+
+    .pagina-sobremim .formacao-slide img {
+        height: 250px;
+    }
+
+    .pagina-sobremim .formacao-texto {
+        width: 75%;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+}
+
+
+
+/* TABLET */
+@media (min-width: 768px) and (max-width: 991px) {
+
+    .pagina-sobremim .sobre-mim-pagina-conteudo {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .pagina-sobremim .sobre-mim-pagina h1 {
+        width: 75%;
+        margin-left: 180px;
+        margin-top: 200px;
+        text-align: left;
+
+    }
+
+    .pagina-sobremim .sobre-mim-pagina-fotografia {
+        width: 45%;
+    }
+
+    .pagina-sobremim .sobre-mim-pagina-fotografia img {
+        max-height: none;
+        width: 100%;
+        height: auto;
+    }
+
+    .pagina-sobremim .sobre-mim-pagina-texto {
+        width: 75%;
+        font-size: 14px;
+        line-height: 1.7;
+        margin-left: 180px;
+    }
+
+    .pagina-sobremim .sobre-mim-pagina {
+        transform: none;
+    }
+}
+
+/* COMPUTADOR */
+@media (min-width: 992px) {
+
+    .pagina-sobremim .sobre-mim-pagina-conteudo {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 40px;
+    }
+
+    .pagina-sobremim .sobre-mim-pagina {
+        transform: translateX(100px);
+    }
+
+    .pagina-sobremim .sobre-mim-pagina-fotografia img {
+        max-height: 600px;
+    }
+
+    .pagina-sobremim .sobre-mim-pagina-texto {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+}
+
+
+/* =========================================
+   TELEMÓVEL
+========================================= */
+
+@media (max-width: 767px) {
+
+    .pagina-sobremim .conteudo-sobremim {
+        padding: 100px 20px 35px;
+    }
+
+
+/* TÍTULO */
+.pagina-sobremim .sobre-mim-pagina h1 {
+    width: 65%;
+    margin: 250px auto 20px;
+    text-align: left;
+    font-size: 25px;
+    transform: translateX(60px);
+}
+
+/* TEXTO */
+.pagina-sobremim .sobre-mim-pagina-texto {
+    width: 65%;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0px auto 0;
+    transform: translateX(60px);
+}
+
+
+    /* FOTOGRAFIA E TEXTO */
+    .pagina-sobremim .sobre-mim-pagina-conteudo {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+    }
+
+    /* FOTOGRAFIA */
+    .pagina-sobremim .sobre-mim-pagina-fotografia {
+        width: 60%;
+        transform: translateX(50px);
+    }
+
+    .pagina-sobremim .sobre-mim-pagina-fotografia img {
+        max-height: 280px;
+    }
+
+
+}
+
+
+
+/* ============================= */
+/* OBJETIVOS E IDEIAS PARA O FUTURO */
+/* ============================= */
+
+.pagina-sobremim .objetivos-pagina {
+    width: 100%;
+    margin-top: 80px;
+}
+
+.pagina-sobremim .objetivos-pagina h2 {
+    text-align: left;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.pagina-sobremim .objetivos-conteudo {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+/* TÓPICOS À ESQUERDA */
+
+.pagina-sobremim .objetivos-topicos {
+    width: 35%;
+    flex-shrink: 0;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-left: 30px;
+}
+
+.pagina-sobremim .objetivos-topicos p {
+    margin-top: 0;
+    margin-bottom: 22px;
+}
+
+/* TEXTO À DIREITA */
+
+.pagina-sobremim .objetivos-texto {
+    width: 65%;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.pagina-sobremim .objetivos-texto p {
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+/* TABLET */
+
+@media (min-width: 768px) and (max-width: 991px) {
+
+    .pagina-sobremim .objetivos-pagina {
+        margin-top: 60px;
+    }
+
+    .pagina-sobremim .objetivos-conteudo {
+        gap: 25px;
+    }
+
+    .pagina-sobremim .objetivos-topicos {
+        width: 35%;
+        font-size: 14px;
+    }
+
+    .pagina-sobremim .objetivos-texto {
+        width: 65%;
+        font-size: 14px;
+    }
+}
+
+/* TELEMÓVEL */
+
+@media (max-width: 767px) {
+
+    .pagina-sobremim .objetivos-pagina {
+        margin-top: 50px;
+    }
+
+    .pagina-sobremim .objetivos-pagina h2 {
+        font-size: 25px;
+        margin-bottom: 20px;
+    }
+
+    .pagina-sobremim .objetivos-conteudo {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .pagina-sobremim .objetivos-topicos {
+        width: 75%;
+        font-size: 13px;
+    }
+
+    .pagina-sobremim .objetivos-texto {
+        width: 75%;
+        font-size: 12px;
+        line-height: 1.6;
+        margin-left: 30px;
+    }
+}
+
+
+
+/* =========================================
+   PÁGINA CONTACTOS
+========================================= */
+
+.pagina-contactos {
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+
+.pagina-contactos .navbar,
+.pagina-contactos .navbar.is-visible {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    animation: none !important;
+}
+
+/* DISCO DECORATIVO */
+
+.pagina-contactos .disco-lateral {
+    position: fixed;
+    top: 50%;
+    left: 0;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    width: 500px;
+    height: 500px;
+    pointer-events: none;
+    cursor: default;
+    animation:
+        entradaDisco 1.5s cubic-bezier(0.22, 1, 0.36, 1) both,
+        rodarDisco 4s linear 1.5s infinite;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.pagina-contactos .conteudo-contactos {
+    position: relative;
+    z-index: 2;
+    width: min(100% - 40px, 1100px);
+    margin: 0 auto;
+    padding: 145px 0 70px;
+    flex: 1;
+}
+
+/* CABEÇALHO */
+
+.pagina-contactos .cabecalho-contactos {
+    width: 100%;
+    max-width: 800px;
+    margin-left: auto;
+    margin-bottom: 35px;
+    color: white;
+}
+
+.pagina-contactos .etiqueta-contactos {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #FBB040;
+    margin-bottom: 12px;
+}
+
+.pagina-contactos .cabecalho-contactos h1 {
+    font-size: clamp(32px, 4vw, 46px);
+    margin-bottom: 12px;
+}
+
+.pagina-contactos .cabecalho-contactos p {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* GRELHA */
+
+.pagina-contactos .contactos-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 30px;
+    width: 100%;
+    align-items: start;
+}
+
+/* INFORMAÇÕES */
+
+.pagina-contactos .contactos-informacoes,
+.pagina-contactos .formulario-contactos {
+    min-width: 0;
+    background: rgba(0, 0, 0, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    padding: 28px;
+    color: white;
+}
+
+.pagina-contactos .contactos-informacoes h2,
+.pagina-contactos .formulario-contactos h2 {
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+
+.pagina-contactos .contacto-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.pagina-contactos .contacto-item:last-child {
+    border-bottom: none;
+}
+
+.pagina-contactos .contacto-tipo {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #FBB040;
+}
+
+.pagina-contactos .contacto-item a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+    transition: color 0.3s;
+}
+
+.pagina-contactos .contacto-item a:hover {
+    color: #FBB040;
+}
+
+/* FORMULÁRIO */
+
+.pagina-contactos .descricao-formulario {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-top: -12px;
+    margin-bottom: 20px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.pagina-contactos .formulario-contactos form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.pagina-contactos .campo-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+    min-width: 0;
+}
+
+.pagina-contactos .campo-formulario label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.pagina-contactos .campo-formulario input,
+.pagina-contactos .campo-formulario textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 6px;
+    background: white;
+    color: #222;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.pagina-contactos .campo-formulario textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.pagina-contactos .campo-formulario input:focus,
+.pagina-contactos .campo-formulario textarea:focus {
+    outline: 2px solid #FBB040;
+    border-color: #FBB040;
+}
+
+/* BOTÃO */
+
+.pagina-contactos .formulario-contactos button {
+    align-self: flex-start;
+    padding: 13px 25px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 6px;
+    background: #FBB040;
+    color: #111;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+}
+
+.pagina-contactos .formulario-contactos button:hover {
+    background: black;
+    color: white;
+}
+
+/* FOOTER */
+
+.pagina-contactos .footer {
+    display: flex;
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (min-width: 768px) and (max-width: 991px) {
+
+    .pagina-contactos .disco-lateral {
+        width: 350px;
+        height: 350px;
+        top: 35%;
+    }
+
+    .pagina-contactos .conteudo-contactos {
+        padding-top: 135px;
+        width: calc(100% - 50px);
+    }
+
+    .pagina-contactos .contactos-grid {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 18px;
+    }
+
+    .pagina-contactos .contactos-informacoes,
+    .pagina-contactos .formulario-contactos {
+        padding: 20px;
+    }
+}
+
+/* =========================================
+   TELEMÓVEIS
+========================================= */
+
+@media (max-width: 767px) {
+
+    .pagina-contactos .disco-lateral {
+        width: 230px;
+        height: 230px;
+        top: 175px;
+        position: absolute;
+    }
+
+    .pagina-contactos .conteudo-contactos {
+        width: calc(100% - 30px);
+        padding: 300px 0 40px;
+    }
+
+    .pagina-contactos .cabecalho-contactos {
+        margin-bottom: 25px;
+    }
+
+    .pagina-contactos .cabecalho-contactos h1 {
+        font-size: 30px;
+    }
+
+    .pagina-contactos .cabecalho-contactos p {
+        font-size: 14px;
+    }
+
+    .pagina-contactos .contactos-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .pagina-contactos .contactos-informacoes,
+    .pagina-contactos .formulario-contactos {
+        padding: 20px;
+    }
+
+    .pagina-contactos .contactos-informacoes h2,
+    .pagina-contactos .formulario-contactos h2 {
+        font-size: 20px;
+    }
+
+    .pagina-contactos .contacto-item a {
+        font-size: 14px;
+    }
+
+    .pagina-contactos .formulario-contactos button {
+        width: 100%;
+    }
+}
+
+/* ECRÃS MUITO PEQUENOS */
+
+@media (max-width: 380px) {
+
+    .pagina-contactos .conteudo-contactos {
+        width: calc(100% - 24px);
+    }
+
+    .pagina-contactos .contactos-informacoes,
+    .pagina-contactos .formulario-contactos {
+        padding: 16px;
+    }
+}
